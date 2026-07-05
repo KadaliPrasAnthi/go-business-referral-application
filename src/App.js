@@ -1,25 +1,24 @@
-import logo from './logo.svg';
+import{ BrowserRouter, Route, Routes } from 'react-router-dom';
+import Home from './components/Home';
+import Login from './components/Login';
+import NotFound from './components/NotFound';
+import ReferralDetails from './components/ReferralDetails';
+import ProtectedRoute from './components/ProtectedRoute'; 
+
 import './App.css';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+const App=() =>{
+  console.log("App component rendered");
+  return(
+    <BrowserRouter>
+    <Routes>
+        <Route path="/" element={<ProtectedRoute><Home/></ProtectedRoute>}/>
+        <Route path="/login" element={<Login/>}/>
+        <Route path="/referral/:id" element={<ProtectedRoute><ReferralDetails/></ProtectedRoute>}/>
+        <Route path="*" element={<NotFound/>}/>
+    </Routes>
+    </BrowserRouter>
+  )
 }
 
 export default App;
